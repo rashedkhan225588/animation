@@ -1,0 +1,59 @@
+import 'package:flutter/material.dart';
+
+
+void main() {
+  runApp(const MyApp());
+}
+
+class MyApp extends StatelessWidget {
+  const MyApp({super.key});
+
+  @override
+  Widget build(BuildContext context) {
+    return MaterialApp(
+      home: HelloWorld(),
+    );
+  }
+}
+
+class HelloWorld extends StatefulWidget {
+  @override
+  State<StatefulWidget> createState()=>HelloWorldState();
+}
+
+
+class HelloWorldState extends State<HelloWorld>{
+  bool isBig=false;
+
+  @override
+  Widget build(BuildContext context) {
+    return Scaffold(
+      appBar: AppBar(title: Text("Flutter Animation"),),
+      body: Center(
+        child: Column(
+          mainAxisAlignment: MainAxisAlignment.center,
+          children: [
+            AnimatedContainer(
+              duration: Duration(seconds: 1),
+              width: isBig?200:100,
+              height: isBig?200:100,
+              color: Colors.blue,
+              alignment: Alignment.center,
+              child: Text("ABC",style: TextStyle(fontSize: 20,color:Colors.white),),
+            ),
+            SizedBox(height: 40),
+            ElevatedButton(
+                onPressed: (){
+                  setState(() {
+                    isBig= ! isBig;
+                  });
+                },
+                child: Text("Click")
+            )
+          ],
+        ),
+      ),
+    );
+  }
+}
+
